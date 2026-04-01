@@ -5,6 +5,7 @@
   const ui = {
     sidebarCollapsed: localStorage.getItem("cliffsSidebarCollapsed") === "1",
     drawerOpen: false,
+    themeMode: localStorage.getItem("cliffsThemeMode") || "",
     parentLinks: [],
     parentSearchResults: [],
     parentSearchTimer: null
@@ -38,6 +39,7 @@
   const baseHandleClick = handleClick;
   const baseHandleSubmit = handleSubmit;
   const basePopulateAdminForm = populateAdminForm;
+  const baseApplyTheme = applyTheme;
 
   loadPageData = async function refinedLoadPageData(currentPage) {
     const data = await baseLoadPageData(currentPage);
@@ -54,6 +56,27 @@
       }
     }
     return data;
+  };
+
+  applyTheme = function refinedApplyTheme(theme) {
+    const settings = state.bootstrap && state.bootstrap.settings ? state.bootstrap.settings : null;
+    const mode = resolveThemeMode(settings);
+    const palette =
+      settings && settings.themeModes
+        ? settings.themeModes[mode] || settings.themeModes.light || theme
+        : theme;
+
+    if (!palette) {
+      baseApplyTheme(theme);
+      return;
+    }
+
+    const root = document.documentElement;
+    Object.entries(palette).forEach(([key, value]) => root.style.setProperty(`--${key}`, value));
+    root.style.colorScheme = mode === "dark" ? "dark" : "light";
+    document.body.dataset.themeMode = mode;
+    syncThemeToggleUi(mode);
+    syncBrandAssets(settings, palette);
   };
 
   render = function refinedRender() {
@@ -74,6 +97,8 @@
       ${renderMobileDrawer(settings, user)}
       <div class="toast-host" id="toast-host"></div>
     `;
+    syncBrandAssets(settings, getActivePalette(settings));
+    syncThemeToggleUi(resolveThemeMode(settings));
   };
 
   initPage = async function refinedInitPage() {
@@ -108,6 +133,14 @@
       return;
     }
 
+    if (action === "toggle-theme") {
+      event.preventDefault();
+      ui.themeMode = resolveThemeMode(state.bootstrap.settings) === "dark" ? "light" : "dark";
+      localStorage.setItem("cliffsThemeMode", ui.themeMode);
+      applyTheme(state.bootstrap.settings.theme);
+      return;
+    }
+
     if (action === "parent-add") {
       event.preventDefault();
       addParentLink(actionElement.dataset.id);
@@ -128,6 +161,23 @@
 
   handleSubmit = async function refinedHandleSubmit(event) {
     const form = event.target;
+    const formType = form && form.dataset.form;
+    if (formType === "settings") {
+      event.preventDefault();
+      try {
+        const body = formToObject(form);
+        const response = await api("/api/admin/settings", {
+          method: "PUT",
+          body: JSON.stringify(buildSettingsPayload(body))
+        });
+        state.bootstrap.settings = response;
+        showToast("Branding va theme sozlamalari saqlandi.");
+        setTimeout(() => window.location.reload(), 350);
+      } catch (error) {
+        showToast(error.message || "Sozlamalarni saqlashda xatolik.");
+      }
+      return;
+    }
     if (form && form.dataset.form === "user") {
       syncParentHiddenInput(form);
     }
@@ -168,7 +218,7 @@
     return `
       <aside class="site-sidebar">
         <div class="sidebar-brand">
-          <div class="brand-mark">${escapeHtml((settings.brand.name || "C").slice(0, 1))}</div>
+          ${renderBrandMark(settings.brand)}
           <div class="brand-copy">
             <strong>${escapeHtml(settings.brand.name || "Cliffs")}</strong>
             <span>${escapeHtml(settings.brand.tagline || "Ta'lim markazi")}</span>
@@ -223,6 +273,7 @@
               </div>
             </div>
             <div class="topbar-actions topbar-desktop-actions">
+              ${renderThemeToggleButton()}
               <a class="btn btn-soft topbar-search-btn" href="/search.html"><i class="ph ph-magnifying-glass"></i><span>Qidiruv</span></a>
               ${
                 user
@@ -257,7 +308,7 @@
         <button class="mobile-drawer-backdrop" type="button" data-action="close-drawer" aria-label="Close"></button>
         <div class="mobile-drawer-panel">
           <div class="sidebar-brand">
-            <div class="brand-mark">${escapeHtml((settings.brand.name || "C").slice(0, 1))}</div>
+            ${renderBrandMark(settings.brand)}
             <div class="brand-copy">
               <strong>${escapeHtml(settings.brand.name || "Cliffs")}</strong>
               <span>${escapeHtml(settings.brand.tagline || "Ta'lim markazi")}</span>
@@ -267,6 +318,7 @@
             ${renderSidebarSections(user)}
           </nav>
           <div class="toolbar">
+            ${renderThemeToggleButton(true)}
             ${
               user
                 ? `<a class="btn btn-soft" href="/profile.html">Profil</a><button class="btn btn-primary" data-action="logout">Chiqish</button>`
@@ -277,6 +329,39 @@
       </div>
     `;
   }
+
+  renderFooter = function refinedRenderFooter(settings) {
+    return `
+      <footer class="footer">
+        <div class="container footer-grid">
+          <div>
+            <a class="brand brand-branding" href="/index.html">
+              ${renderBrandMark(settings.brand)}
+              <div class="brand-copy">
+                <strong>${escapeHtml(settings.brand.name || "Cliffs")}</strong>
+                <span>${escapeHtml(settings.brand.tagline || "Ta'lim markazi")}</span>
+              </div>
+            </a>
+            <p class="helper">${escapeHtml(settings.about.story || "")}</p>
+          </div>
+          <div>
+            <h3>Aloqa</h3>
+            <p class="helper">${escapeHtml(settings.contact.address || "")}</p>
+            <p class="helper">${escapeHtml(settings.contact.phone || "")}</p>
+            <p class="helper">${escapeHtml(settings.contact.email || "")}</p>
+            <p class="helper">${escapeHtml(settings.contact.telegram || "")}</p>
+          </div>
+          <div>
+            <h3>Tez bo'limlar</h3>
+            <p><a href="/teachers.html">O'qituvchilar</a></p>
+            <p><a href="/groups.html">Guruhlar</a></p>
+            <p><a href="/schedule.html">Jadval</a></p>
+            <p><a href="/search.html">Qidiruv</a></p>
+          </div>
+        </div>
+      </footer>
+    `;
+  };
 
   function renderSidebarSections(user) {
     return getSidebarSections(user)
@@ -351,11 +436,145 @@
     return sections;
   }
 
+  function renderBrandMark(brand) {
+    const palette = getActivePalette(state.bootstrap && state.bootstrap.settings);
+    const src = resolveBrandImageUrl(brand, palette);
+    const alt = brand && brand.name ? brand.name : "Cliffs";
+    return `<div class="brand-mark brand-mark-image"><img src="${escapeAttribute(src)}" alt="${escapeAttribute(alt)}" /></div>`;
+  }
+
+  function renderThemeToggleButton(isCompact = false) {
+    const mode = resolveThemeMode(state.bootstrap && state.bootstrap.settings);
+    const label = mode === "dark" ? "Tungi rejim" : "Kunduzgi rejim";
+    const icon = mode === "dark" ? "ph-moon-stars" : "ph-sun-dim";
+    return `
+      <button class="btn btn-soft theme-toggle-btn${isCompact ? " is-compact" : ""}" type="button" data-action="toggle-theme">
+        <i class="ph ${icon}" data-theme-mode-icon></i>
+        <span data-theme-mode-label>${label}</span>
+      </button>
+    `;
+  }
+
   function syncDrawer() {
     const drawer = document.getElementById("mobile-drawer");
     if (drawer) {
       drawer.classList.toggle("is-open", ui.drawerOpen);
     }
+  }
+
+  function resolveThemeMode(settings) {
+    const storedMode = String(ui.themeMode || "").toLowerCase();
+    if (storedMode === "light" || storedMode === "dark") {
+      return storedMode;
+    }
+    const defaultMode = String((settings && settings.defaultThemeMode) || "light").toLowerCase();
+    return defaultMode === "dark" ? "dark" : "light";
+  }
+
+  function getActivePalette(settings) {
+    if (!settings) {
+      return null;
+    }
+    if (settings.themeModes) {
+      return settings.themeModes[resolveThemeMode(settings)] || settings.themeModes.light || settings.theme;
+    }
+    return settings.theme;
+  }
+
+  function resolveBrandImageUrl(brand, palette) {
+    if (brand && brand.logoUrl) {
+      return brand.logoUrl;
+    }
+    return createBrandMonogram((brand && brand.name) || "Cliffs", palette);
+  }
+
+  function resolveFaviconUrl(settings, palette) {
+    const brand = settings && settings.brand ? settings.brand : {};
+    if (brand.faviconUrl) {
+      return brand.faviconUrl;
+    }
+    if (brand.logoUrl) {
+      return brand.logoUrl;
+    }
+    return createBrandMonogram(brand.name || "Cliffs", palette, true);
+  }
+
+  function createBrandMonogram(name, palette, isSquare = false) {
+    const safePalette = palette || {};
+    const letter = escapeHtml(String(name || "C").trim().slice(0, 1).toUpperCase());
+    const primary = safePalette.primary || "#16c4b7";
+    const accent = safePalette.accent || "#ff8c42";
+    const secondary = safePalette.navbar || safePalette.secondary || "#081421";
+    const size = isSquare ? 64 : 128;
+    const radius = isSquare ? 18 : 32;
+    const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+        <defs>
+          <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${primary}" />
+            <stop offset="100%" stop-color="${accent}" />
+          </linearGradient>
+          <radialGradient id="shine" cx="28%" cy="18%" r="74%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.66" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="c" x1="15%" y1="20%" x2="85%" y2="80%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
+            <stop offset="100%" stop-color="#dffcff" stop-opacity="0.88" />
+          </radialGradient>
+        </defs>
+        <rect x="2" y="2" width="${size - 4}" height="${size - 4}" rx="${radius}" fill="${secondary}" />
+        <rect x="6" y="6" width="${size - 12}" height="${size - 12}" rx="${Math.max(radius - 6, 14)}" fill="url(#g)" />
+        <path d="M${size * 0.23} ${size * 0.76}C${size * 0.35} ${size * 0.63}, ${size * 0.44} ${size * 0.44}, ${size * 0.6} ${size * 0.32}C${size * 0.69} ${size * 0.26}, ${size * 0.77} ${size * 0.23}, ${size * 0.82} ${size * 0.2}L${size * 0.82} ${size * 0.31}C${size * 0.75} ${size * 0.35}, ${size * 0.69} ${size * 0.4}, ${size * 0.62} ${size * 0.48}C${size * 0.51} ${size * 0.61}, ${size * 0.42} ${size * 0.76}, ${size * 0.29} ${size * 0.84}Z" fill="${secondary}" fill-opacity="0.36" />
+        <path d="M${size * 0.72} ${size * 0.27}C${size * 0.62} ${size * 0.18}, ${size * 0.43} ${size * 0.16}, ${size * 0.31} ${size * 0.26}C${size * 0.16} ${size * 0.38}, ${size * 0.14} ${size * 0.61}, ${size * 0.28} ${size * 0.75}C${size * 0.39} ${size * 0.86}, ${size * 0.58} ${size * 0.88}, ${size * 0.73} ${size * 0.79}L${size * 0.67} ${size * 0.66}C${size * 0.56} ${size * 0.73}, ${size * 0.43} ${size * 0.72}, ${size * 0.35} ${size * 0.64}C${size * 0.27} ${size * 0.56}, ${size * 0.28} ${size * 0.44}, ${size * 0.36} ${size * 0.36}C${size * 0.45} ${size * 0.28}, ${size * 0.59} ${size * 0.28}, ${size * 0.69} ${size * 0.36}Z" fill="url(#c)" />
+        <ellipse cx="${size * 0.35}" cy="${size * 0.24}" rx="${size * 0.24}" ry="${size * 0.18}" fill="url(#shine)" />
+        <text x="50%" y="80%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" fill-opacity="0.92" font-size="${size * 0.16}" font-weight="800" font-family="Arial, sans-serif">${letter}</text>
+      </svg>
+    `;
+    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+  }
+
+  function syncBrandAssets(settings, palette) {
+    if (!settings) return;
+    const brandImageUrl = resolveBrandImageUrl(settings.brand || {}, palette || getActivePalette(settings));
+    document.querySelectorAll(".brand-mark-image img").forEach((img) => {
+      img.src = brandImageUrl;
+      img.alt = (settings.brand && settings.brand.name) || "Cliffs";
+    });
+    const favicon = resolveFaviconUrl(settings, palette || getActivePalette(settings));
+    let icon = document.querySelector('link[rel="icon"]');
+    if (!icon) {
+      icon = document.createElement("link");
+      icon.rel = "icon";
+      document.head.appendChild(icon);
+    }
+    icon.href = favicon;
+
+    let apple = document.querySelector('link[rel="apple-touch-icon"]');
+    if (!apple) {
+      apple = document.createElement("link");
+      apple.rel = "apple-touch-icon";
+      document.head.appendChild(apple);
+    }
+    apple.href = favicon;
+
+    let themeColor = document.querySelector('meta[name="theme-color"]');
+    if (!themeColor) {
+      themeColor = document.createElement("meta");
+      themeColor.name = "theme-color";
+      document.head.appendChild(themeColor);
+    }
+    const active = palette || getActivePalette(settings);
+    themeColor.content = (active && active.navbar) || "#081421";
+  }
+
+  function syncThemeToggleUi(mode) {
+    document.querySelectorAll("[data-theme-mode-label]").forEach((label) => {
+      label.textContent = mode === "dark" ? "Tungi rejim" : "Kunduzgi rejim";
+    });
+    document.querySelectorAll("[data-theme-mode-icon]").forEach((icon) => {
+      icon.className = `ph ${mode === "dark" ? "ph-moon-stars" : "ph-sun-dim"}`;
+    });
   }
 
   function enhanceConversationFilters() {
@@ -438,6 +657,8 @@
 
   renderLanding = function refinedRenderLanding() {
     const { settings, featuredTeachers, featuredGroups, stats } = state.bootstrap;
+    const leadTeacher = featuredTeachers[0] || {};
+    const leadGroup = featuredGroups[0] || {};
     return `
       <section class="hero">
         <div class="hero-video">
@@ -447,27 +668,85 @@
         </div>
         <div class="hero-overlay"></div>
         <div class="hero-noise"></div>
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <div class="eyebrow"><i class="ph ph-map-pin"></i> Qarshi shahri uchun zamonaviy o'quv markazi</div>
+        <div class="container hero-grid hero-grid-premium">
+          <div class="hero-copy hero-copy-premium">
+            <div class="hero-brandline">
+              ${renderBrandMark(settings.brand)}
+              <div>
+                <span>Qarshi shahri uchun premium ta'lim muhiti</span>
+                <strong>${escapeHtml(settings.brand.name || "Cliffs")} o'quv markazi</strong>
+              </div>
+            </div>
+            <div class="eyebrow hero-eyebrow"><i class="ph ph-map-pin"></i> Qarshi shahri uchun zamonaviy o'quv markazi</div>
             <h2 class="title">${escapeHtml(settings.hero.title)}</h2>
             <p class="subtitle">${escapeHtml(settings.hero.subtitle)}</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="/register.html">${escapeHtml(settings.hero.primaryCta || "Guruh tanlash")}</a>
               <a class="btn btn-secondary" href="/teachers.html">${escapeHtml(settings.hero.secondaryCta || "O'qituvchilarni ko'rish")}</a>
             </div>
+            <div class="hero-trust-row">
+              <span class="tag">Oflayn va onlayn darslar</span>
+              <span class="tag">Faqat guruhga tegishli yozishmalar</span>
+              <span class="tag">Ota-ona kuzatuvi</span>
+            </div>
             <div class="stat-row">
               ${settings.hero.stats.map((item) => `<div class="stat-card"><strong>${escapeHtml(item.value)}</strong><span>${escapeHtml(item.label)}</span></div>`).join("")}
             </div>
           </div>
-          <div class="glass-card">
-            <h3>Cliffs'da sizni nimalar kutadi?</h3>
-            <ul>
-              <li><span>Fanlar bo'yicha guruhlar</span><strong>ustoz va daraja bilan</strong></li>
-              <li><span>Masofaviy videodarslar</span><strong>o'qituvchi va o'quvchi uchun</strong></li>
-              <li><span>Ota-ona kuzatuvi</span><strong>farzand natijalari bilan</strong></li>
-              <li><span>Markaz boshqaruvi</span><strong>rang, rasm va jadval nazorati</strong></li>
-            </ul>
+          <div class="hero-stage">
+            <div class="hero-stage-glow hero-stage-glow-one"></div>
+            <div class="hero-stage-glow hero-stage-glow-two"></div>
+            <div class="hero-stage-card hero-stage-main">
+              <div class="hero-stage-screen">
+                <div class="hero-stage-screen-top">
+                  <div class="hero-stage-branding">
+                    ${renderBrandMark(settings.brand)}
+                    <div>
+                      <strong>${escapeHtml(settings.brand.name || "Cliffs")}</strong>
+                      <span>${escapeHtml(settings.brand.tagline || "Qarshidagi o'quv markazi")}</span>
+                    </div>
+                  </div>
+                  <span class="hero-stage-status">Premium muhit</span>
+                </div>
+                <div class="hero-stage-highlight">
+                  <span>Bugungi markaz oqimi</span>
+                  <strong>${escapeHtml(leadGroup.name || "Tanlangan guruhlar")}</strong>
+                  <p>${escapeHtml(leadTeacher.fullName || "Tajribali ustozlar jamoasi")} bilan tartibli darslar, yozishmalar va videodarslar bir muhitda ishlaydi.</p>
+                </div>
+                <div class="hero-stage-grid">
+                  <div class="hero-stage-panel">
+                    <span>Masofaviy dars</span>
+                    <strong>Bir tugma bilan ulanish</strong>
+                  </div>
+                  <div class="hero-stage-panel">
+                    <span>Ota-ona nazorati</span>
+                    <strong>Farzand holatini kuzatish</strong>
+                  </div>
+                  <div class="hero-stage-panel">
+                    <span>Jadval boshqaruvi</span>
+                    <strong>Kunlik oqim tartibli</strong>
+                  </div>
+                  <div class="hero-stage-panel">
+                    <span>Brending</span>
+                    <strong>Logo va ranglar moslashadi</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="hero-floating-card hero-floating-card-profile">
+              <div class="duo">
+                <div class="avatar"><img src="${escapeHtml(leadTeacher.avatarUrl || settings.hero.posterUrl)}" alt="${escapeHtml(leadTeacher.fullName || "Cliffs ustozi")}" /></div>
+                <div>
+                  <span>Yetakchi ustoz</span>
+                  <strong>${escapeHtml(leadTeacher.fullName || "Cliffs ustozlari")}</strong>
+                </div>
+              </div>
+              <p>${escapeHtml(leadTeacher.subject || leadGroup.subject || "Asosiy yo'nalishlar")} bo'yicha natijaga yo'naltirilgan guruhlar shakllantiriladi.</p>
+            </div>
+            <div class="hero-floating-card hero-floating-card-stats">
+              <span>Bugungi raqamlar</span>
+              <strong>${escapeHtml(String(stats.groups || 0))} ta guruh · ${escapeHtml(String(stats.students || 0))} nafar o'quvchi</strong>
+            </div>
           </div>
         </div>
       </section>
@@ -988,6 +1267,7 @@
     }
 
     decorateAdminSections();
+    enhanceSettingsForm(settingsForm);
     enhanceUserForm(userForm);
     enhanceGroupHelpers();
     syncUserFormEnhancements();
@@ -1046,6 +1326,288 @@
         </div>
       </div>
     `;
+  }
+
+  function enhanceSettingsForm(form) {
+    if (form.dataset.enhanced === "1") {
+      syncSettingsPreview();
+      return;
+    }
+    form.dataset.enhanced = "1";
+    const settings = state.pageData.settings || {};
+    const light = (settings.themeModes && settings.themeModes.light) || settings.theme || {};
+    const dark = (settings.themeModes && settings.themeModes.dark) || {};
+
+    renameLightThemeLabels(form);
+
+    const toolbar = form.querySelector(".toolbar");
+    if (!toolbar) return;
+
+    toolbar.insertAdjacentHTML(
+      "beforebegin",
+      `
+        <div class="admin-brand-preview" style="grid-column:1/-1">
+          <div class="admin-brand-preview-media">
+            <div class="brand-mark brand-mark-image brand-mark-large"><img id="admin-brand-preview-image" src="${escapeAttribute(resolveBrandImageUrl(settings.brand || {}, light))}" alt="${escapeAttribute((settings.brand && settings.brand.name) || "Cliffs")}" /></div>
+            <div>
+              <strong id="admin-brand-preview-name">${escapeHtml((settings.brand && settings.brand.name) || "Cliffs")}</strong>
+              <p class="helper" id="admin-brand-preview-tagline">Logo sayt sidebar, footer va favicon uchun ishlatiladi. Favicon bo'sh qolsa logoning o'zi ishlatiladi.</p>
+            </div>
+          </div>
+          <div class="admin-brand-preview-meta">
+            <span class="tag">3D ko'rinish</span>
+            <span class="tag">Logo + Favicon</span>
+            <span class="tag">Light / Dark</span>
+          </div>
+          <div class="admin-theme-preview-grid">
+            ${renderAdminThemePreviewCard("light", light, settings)}
+            ${renderAdminThemePreviewCard("dark", dark, settings)}
+          </div>
+        </div>
+        <div class="field"><label>Logo URL</label><input class="input" id="admin-brand-logo" name="logoUrl" value="${escapeAttribute((settings.brand && settings.brand.logoUrl) || "")}" /></div>
+        <div class="field"><label>Logo upload</label><input class="input" type="file" data-upload-target="admin-brand-logo" /></div>
+        <div class="field"><label>Favicon URL</label><input class="input" id="admin-brand-favicon" name="faviconUrl" value="${escapeAttribute((settings.brand && settings.brand.faviconUrl) || "")}" /></div>
+        <div class="field"><label>Favicon upload</label><input class="input" type="file" data-upload-target="admin-brand-favicon" /></div>
+        <div class="field"><label>Standart rejim</label><select class="select" name="defaultThemeMode"><option value="light" ${(settings.defaultThemeMode || "light") === "light" ? "selected" : ""}>Kunduzgi</option><option value="dark" ${(settings.defaultThemeMode || "light") === "dark" ? "selected" : ""}>Tungi</option></select></div>
+        <div class="field"><label>Kunduzgi ikkilamchi rang</label><input class="input" name="lightSecondary" type="color" value="${escapeAttribute(light.secondary || "#07111f")}" /></div>
+        <div class="field"><label>Kunduzgi sirt rangi</label><input class="input" name="lightSurface" type="color" value="${escapeAttribute(light.surface || "#ffffff")}" /></div>
+        <div class="field"><label>Kunduzgi yozuvsiz matn</label><input class="input" name="lightMuted" type="color" value="${escapeAttribute(light.muted || "#64748b")}" /></div>
+        <div class="field"><label>Kunduzgi footer rangi</label><input class="input" name="lightFooter" type="color" value="${escapeAttribute(light.footer || "#020913")}" /></div>
+        <div class="admin-theme-block" style="grid-column:1/-1">
+          <div class="admin-theme-card">
+            <div class="card-header-row">
+              <div>
+                <div class="eyebrow">Tungi rejim</div>
+                <strong>Qorong'i ko'rinish ranglari</strong>
+              </div>
+              <span class="helper">Sahifaning qorong'i ko'rinishi uchun</span>
+            </div>
+            <div class="admin-theme-grid">
+              ${renderThemeColorField("darkPrimary", "Tungi asosiy rang", dark.primary || "#41dfd3")}
+              ${renderThemeColorField("darkAccent", "Tungi aksent rang", dark.accent || "#ffb666")}
+              ${renderThemeColorField("darkNavbar", "Tungi navbar rangi", dark.navbar || "#040b15")}
+              ${renderThemeColorField("darkBackground", "Tungi fon rangi", dark.background || "#07111b")}
+              ${renderThemeColorField("darkText", "Tungi matn rangi", dark.text || "#ecf3ff")}
+              ${renderThemeColorField("darkSecondary", "Tungi ikkilamchi rang", dark.secondary || "#eef6ff")}
+              ${renderThemeColorField("darkSurface", "Tungi sirt rangi", dark.surface || "#0f1a2b")}
+              ${renderThemeColorField("darkMuted", "Tungi yordamchi matn", dark.muted || "#93a4bd")}
+              ${renderThemeColorField("darkFooter", "Tungi footer rangi", dark.footer || "#02060c")}
+            </div>
+          </div>
+        </div>
+      `
+    );
+
+    form.querySelectorAll("input, select, textarea").forEach((input) => {
+      if (input.dataset.previewBound === "1") return;
+      input.dataset.previewBound = "1";
+      input.addEventListener("input", syncSettingsPreview);
+      input.addEventListener("change", syncSettingsPreview);
+    });
+    form.querySelectorAll('[data-upload-target="admin-brand-logo"], [data-upload-target="admin-brand-favicon"]').forEach((input) => {
+      input.addEventListener("change", () => window.setTimeout(syncSettingsPreview, 1200));
+    });
+    syncSettingsPreview();
+    bindScopedUploadInputs(form);
+  }
+
+  function renameLightThemeLabels(form) {
+    const labels = {
+      primary: "Kunduzgi asosiy rang",
+      accent: "Kunduzgi aksent rang",
+      navbar: "Kunduzgi navbar rangi",
+      background: "Kunduzgi fon rangi",
+      text: "Kunduzgi matn rangi"
+    };
+    Object.entries(labels).forEach(([name, label]) => {
+      const field = form.elements[name] && form.elements[name].closest(".field");
+      const fieldLabel = field && field.querySelector("label");
+      if (fieldLabel) {
+        fieldLabel.textContent = label;
+      }
+    });
+  }
+
+  function renderThemeColorField(name, label, value) {
+    return `<div class="field"><label>${escapeHtml(label)}</label><input class="input" name="${escapeAttribute(name)}" type="color" value="${escapeAttribute(value)}" /></div>`;
+  }
+
+  function renderAdminThemePreviewCard(mode, palette, settings) {
+    const cardMode = mode === "dark" ? "Tungi" : "Kunduzgi";
+    const brandName = (settings.brand && settings.brand.name) || "Cliffs";
+    return `
+      <div class="admin-theme-preview-card${mode === "dark" ? " is-dark" : ""}" data-admin-theme-preview="${mode}">
+        <div class="admin-theme-preview-shell">
+          <div class="admin-theme-preview-head">
+            <div class="admin-theme-preview-brand">
+              <span class="admin-theme-preview-dot"></span>
+              <strong data-admin-preview-card-name>${escapeHtml(brandName)}</strong>
+            </div>
+            <span class="tag">${cardMode}</span>
+          </div>
+          <div class="admin-theme-preview-hero">
+            <strong>Premium o'quv markazi ko'rinishi</strong>
+            <p>Navbar, karta va tugmalar shu rang uyg'unligida chiqadi.</p>
+          </div>
+          <div class="admin-theme-preview-actions">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function syncSettingsPreview() {
+    const form = document.querySelector('[data-form="settings"]');
+    const image = document.getElementById("admin-brand-preview-image");
+    if (!form || !image) return;
+    const settings = state.pageData.settings || {};
+    const brandName = (form.elements.brandName && form.elements.brandName.value) || (settings.brand && settings.brand.name) || "Cliffs";
+    const tagline =
+      (form.elements.tagline && form.elements.tagline.value) ||
+      "Logo sayt sidebar, footer va favicon uchun ishlatiladi. Favicon bo'sh qolsa logoning o'zi ishlatiladi.";
+    const previewUrl =
+      form.elements.logoUrl && form.elements.logoUrl.value
+        ? form.elements.logoUrl.value
+        : resolveBrandImageUrl(
+            { ...(settings.brand || {}), name: brandName, logoUrl: form.elements.logoUrl ? form.elements.logoUrl.value : "" },
+            {
+              primary: form.elements.primary ? form.elements.primary.value : "#16c4b7",
+              accent: form.elements.accent ? form.elements.accent.value : "#ff8c42",
+              navbar: form.elements.navbar ? form.elements.navbar.value : "#081421"
+            }
+          );
+    image.src = previewUrl;
+    image.alt = brandName;
+    document.querySelectorAll("[data-admin-preview-card-name]").forEach((node) => {
+      node.textContent = brandName;
+    });
+    const nameNode = document.getElementById("admin-brand-preview-name");
+    if (nameNode) {
+      nameNode.textContent = brandName;
+    }
+    const taglineNode = document.getElementById("admin-brand-preview-tagline");
+    if (taglineNode) {
+      taglineNode.textContent = tagline;
+    }
+
+    const defaultMode = (form.elements.defaultThemeMode && form.elements.defaultThemeMode.value) || "light";
+    const previews = {
+      light: {
+        primary: form.elements.primary ? form.elements.primary.value : "#16c4b7",
+        accent: form.elements.accent ? form.elements.accent.value : "#ff8c42",
+        navbar: form.elements.navbar ? form.elements.navbar.value : "#081421",
+        background: form.elements.background ? form.elements.background.value : "#f6f8fb",
+        surface: form.elements.lightSurface ? form.elements.lightSurface.value : "#ffffff",
+        text: form.elements.text ? form.elements.text.value : "#0f172a",
+        muted: form.elements.lightMuted ? form.elements.lightMuted.value : "#64748b"
+      },
+      dark: {
+        primary: form.elements.darkPrimary ? form.elements.darkPrimary.value : "#41dfd3",
+        accent: form.elements.darkAccent ? form.elements.darkAccent.value : "#ffb666",
+        navbar: form.elements.darkNavbar ? form.elements.darkNavbar.value : "#040b15",
+        background: form.elements.darkBackground ? form.elements.darkBackground.value : "#07111b",
+        surface: form.elements.darkSurface ? form.elements.darkSurface.value : "#0f1a2b",
+        text: form.elements.darkText ? form.elements.darkText.value : "#ecf3ff",
+        muted: form.elements.darkMuted ? form.elements.darkMuted.value : "#93a4bd"
+      }
+    };
+
+    Object.entries(previews).forEach(([mode, palette]) => {
+      const card = document.querySelector(`[data-admin-theme-preview="${mode}"]`);
+      if (!card) return;
+      card.style.setProperty("--preview-primary", palette.primary);
+      card.style.setProperty("--preview-accent", palette.accent);
+      card.style.setProperty("--preview-navbar", palette.navbar);
+      card.style.setProperty("--preview-background", palette.background);
+      card.style.setProperty("--preview-surface", palette.surface);
+      card.style.setProperty("--preview-text", palette.text);
+      card.style.setProperty("--preview-muted", palette.muted);
+      card.classList.toggle("is-default", defaultMode === mode);
+    });
+  }
+
+  function buildSettingsPayload(body) {
+    return {
+      brand: {
+        name: body.brandName,
+        tagline: body.tagline,
+        logoUrl: body.logoUrl,
+        faviconUrl: body.faviconUrl
+      },
+      hero: {
+        title: body.heroTitle,
+        subtitle: body.heroSubtitle,
+        videoUrl: body.heroVideoUrl,
+        posterUrl: body.heroPosterUrl
+      },
+      contact: {
+        phone: body.contactPhone,
+        telegram: body.contactTelegram,
+        address: body.contactAddress
+      },
+      defaultThemeMode: body.defaultThemeMode,
+      theme: {
+        primary: body.primary,
+        accent: body.accent,
+        navbar: body.navbar,
+        background: body.background,
+        text: body.text,
+        secondary: body.lightSecondary,
+        surface: body.lightSurface,
+        muted: body.lightMuted,
+        footer: body.lightFooter
+      },
+      themeModes: {
+        light: {
+          primary: body.primary,
+          accent: body.accent,
+          navbar: body.navbar,
+          background: body.background,
+          text: body.text,
+          secondary: body.lightSecondary,
+          surface: body.lightSurface,
+          muted: body.lightMuted,
+          footer: body.lightFooter
+        },
+        dark: {
+          primary: body.darkPrimary,
+          accent: body.darkAccent,
+          navbar: body.darkNavbar,
+          background: body.darkBackground,
+          text: body.darkText,
+          secondary: body.darkSecondary,
+          surface: body.darkSurface,
+          muted: body.darkMuted,
+          footer: body.darkFooter
+        }
+      }
+    };
+  }
+
+  function bindScopedUploadInputs(scope) {
+    scope.querySelectorAll("[data-upload-target]").forEach((input) => {
+      if (input.dataset.boundUpload === "1") return;
+      input.dataset.boundUpload = "1";
+      input.addEventListener("change", async (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const targetId = event.target.dataset.uploadTarget;
+        const target = document.getElementById(targetId);
+        try {
+          const url = await uploadFile(file);
+          if (target) {
+            target.value = url;
+            target.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+          showToast("Media yuklandi.");
+        } catch (error) {
+          showToast(error.message || "Media yuklashda xatolik.");
+        }
+      });
+    });
   }
 
   function enhanceUserForm(form) {

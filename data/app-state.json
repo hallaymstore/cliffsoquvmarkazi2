@@ -1,503 +1,522 @@
-﻿{
-    "meta":  {
-                 "seededAt":  "2026-04-01T16:06:04.956Z",
-                 "updatedAt":  "2026-04-01T16:50:27.5317238Z",
-                 "version":  1,
-                 "storage":  "file"
-             },
-    "settings":  {
-                     "brand":  {
-                                   "name":  "Cliffs",
-                                   "tagline":  "Qarshidagi zamonaviy o\u0027quv markazi"
-                               },
-                     "theme":  {
-                                   "primary":  "#16c4b7",
-                                   "secondary":  "#07111f",
-                                   "accent":  "#ff8c42",
-                                   "background":  "#f3f6fb",
-                                   "surface":  "#ffffff",
-                                   "navbar":  "#081421",
-                                   "text":  "#0f172a",
-                                   "muted":  "#64748b",
-                                   "ring":  "#38bdf8",
-                                   "footer":  "#020913"
-                               },
-                     "hero":  {
-                                  "title":  "Cliffs bilan Qarshida zamonaviy ta\u0027lim muhitiga qo\u0027shiling",
-                                  "subtitle":  "Ingliz tili, matematika va boshqa yo\u0027nalishlarda oflayn hamda onlayn darslar, guruh yozishmalari, ota-ona kuzatuvi va videodarslar bir joyda.",
-                                  "primaryCta":  "Guruh tanlash",
-                                  "secondaryCta":  "OвЂqituvchilarni koвЂrish",
-                                  "videoUrl":  "https://assets.mixkit.co/videos/preview/mixkit-students-working-in-a-modern-school-library-43552-large.mp4",
-                                  "posterUrl":  "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format\u0026fit=crop\u0026w=1600\u0026q=80",
-                                  "stats":  [
-                                                {
-                                                    "value":  "4+",
-                                                    "label":  "Asosiy yoвЂnalish"
-                                                },
-                                                {
-                                                    "value":  "12+",
-                                                    "label":  "Aktiv guruh"
-                                                },
-                                                {
-                                                    "value":  "95%",
-                                                    "label":  "Davomat va nazorat"
-                                                }
-                                            ]
-                              },
-                     "contact":  {
-                                     "phone":  "+998 90 123 45 67",
-                                     "telegram":  "@cliffs_qarshi",
-                                     "email":  "info@cliffs.uz",
-                                     "address":  "Qarshi shahri, Nasaf koвЂchasi, 17-uy"
-                                 },
-                     "about":  {
-                                   "story":  "Cliffs oвЂquv markazi zamonaviy pedagogika, kuchli mentorlik va real natijaga yoвЂnaltirilgan dasturlar orqali oвЂquvchilar, ustozlar va ota-onalarni yagona platformada birlashtiradi.",
-                                   "mission":  "Har bir guruhni oвЂlchab boshqarish, har bir oвЂquvchini kuzatish va har bir darsni premium tajribaga aylantirish."
-                               },
-                     "features":  [
-                                      "Har bir guruh uchun alohida ustoz va aniq jadval",
-                                      "Masofaviy videodars va guruh yozishmalari",
-                                      "Ota-ona uchun qulay kuzatuv sahifasi",
-                                      "Telefonga mos va tartibli foydalanish muhiti"
-                                  ],
-                     "testimonials":  [
-                                          {
-                                              "name":  "Zarnigor opa",
-                                              "role":  "Ota-ona",
-                                              "quote":  "Farzandim jadvali, davomati va guruh faoliyatini bir joydan koвЂrishimiz juda qulay boвЂldi."
-                                          },
-                                          {
-                                              "name":  "Azizbek",
-                                              "role":  "O\u0027quvchi",
-                                              "quote":  "Chat, dars materiallari va videoqoвЂngвЂiroqlar bitta tizimda boвЂlgani uchun guruhimiz juda tartibli."
-                                          },
-                                          {
-                                              "name":  "Sarvinoz ustoz",
-                                              "role":  "O\u0027qituvchi",
-                                              "quote":  "Onlayn dars paytida faqat oвЂz guruhim qatnashadi, bu esa platformani ancha professional qilgan."
-                                          }
-                                      ],
-                     "faq":  [
-                                 {
-                                     "question":  "Kimlar video darsga kira oladi?",
-                                     "answer":  "Faqat tanlangan guruhning oвЂqituvchisi, oвЂquvchilari va admin."
-                                 },
-                                 {
-                                     "question":  "Ota-ona nimalarni koвЂra oladi?",
-                                     "answer":  "Farzandining jadvali, davomati, progressi va bogвЂlangan guruhlari haqidagi maвЂlumotlarni."
-                                 },
-                                 {
-                                     "question":  "Barcha media qayerga yuklanadi?",
-                                     "answer":  "Cloudinary API sozlangandan soвЂng rasm va videolar toвЂgвЂridan-toвЂgвЂri bulutga yuklanadi."
-                                 }
-                             ],
-                     "gallery":  [
-                                     "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format\u0026fit=crop\u0026w=1200\u0026q=80",
-                                     "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format\u0026fit=crop\u0026w=1200\u0026q=80",
-                                     "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format\u0026fit=crop\u0026w=1200\u0026q=80"
-                                 ],
-                     "updatedAt":  "2026-04-01T16:11:09.842Z"
-                 },
-    "users":  [
-                  {
-                      "id":  "usr_admin",
-                      "role":  "admin",
-                      "fullName":  "Cliffs Administrator",
-                      "email":  "admin@cliffs.uz",
-                      "phone":  "+998 90 000 00 00",
-                      "passwordHash":  "a994f088c45bf7e42ef6e817f10e1c9c:a9ed20e8df5855d3a8c9dd50db17a53a679a14d0eb85350d8aaed66d6a4501125bcd6d0e496896a6c9cf58e3d8e87c9355d3002f63b9aaa23466b62177fdae34",
-                      "avatarUrl":  "https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
-                      "bio":  "Platforma, branding va guruh boshqaruvi uchun masвЂul administrator.",
-                      "city":  "Qarshi",
-                      "headline":  "Barcha sahifalar va oвЂquv oqimlari nazorati",
-                      "subject":  "Management",
-                      "groupIds":  [
-
-                                   ],
-                      "linkedStudentIds":  [
-
-                                           ],
-                      "progressScore":  0,
-                      "attendanceRate":  0,
-                      "createdAt":  "2026-04-01T16:06:04.956Z",
-                      "updatedAt":  "2026-04-01T16:06:04.956Z"
-                  },
-                  {
-                      "id":  "usr_teacher_sarvinoz",
-                      "role":  "teacher",
-                      "fullName":  "Sarvinoz Xudoynazarova",
-                      "email":  "sarvinoz@cliffs.uz",
-                      "phone":  "+998 90 111 11 11",
-                      "passwordHash":  "1d477d3b6b43f262e188b212da1a5395:d10f4b15873d323a65e4ab131bea3ec2e06e918bb8450491ee2b45ac5d12940644ca3e6360c150d7b06535f017b8df6dbe591331e654815f9986cb98250e8467",
-                      "avatarUrl":  "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
-                      "bio":  "IELTS va General English boвЂyicha 8 yillik tajribaga ega ustoz.",
-                      "city":  "Qarshi",
-                      "headline":  "IELTS mentor va speaking coach",
-                      "subject":  "English",
-                      "groupIds":  [
-                                       "grp_ielts"
-                                   ],
-                      "linkedStudentIds":  [
-
-                                           ],
-                      "progressScore":  0,
-                      "attendanceRate":  0,
-                      "createdAt":  "2026-04-01T16:06:04.956Z",
-                      "updatedAt":  "2026-04-01T16:06:04.956Z"
-                  },
-                  {
-                      "id":  "usr_teacher_behruz",
-                      "role":  "teacher",
-                      "fullName":  "Behruz Rahmatov",
-                      "email":  "behruz@cliffs.uz",
-                      "phone":  "+998 90 222 22 22",
-                      "passwordHash":  "f5f75d7fe40a6b2c5e24078128606843:5cb37274971a4b43ab7c4bc9fa90f5e63a47d1bbcb5260689629099c3b6fb8dcafece8f4c3249dca154f1081f5a599ab840cb1bd9851debac5368a471fdee150",
-                      "avatarUrl":  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
-                      "bio":  "Matematika va abituriyent tayyorlov boвЂyicha tizimli metodika muallifi.",
-                      "city":  "Qarshi",
-                      "headline":  "Matematika va SAT foundation mentor",
-                      "subject":  "Mathematics",
-                      "groupIds":  [
-                                       "grp_math"
-                                   ],
-                      "linkedStudentIds":  [
-
-                                           ],
-                      "progressScore":  0,
-                      "attendanceRate":  0,
-                      "createdAt":  "2026-04-01T16:06:04.956Z",
-                      "updatedAt":  "2026-04-01T16:06:04.956Z"
-                  },
-                  {
-                      "id":  "usr_teacher_nilufar",
-                      "role":  "teacher",
-                      "fullName":  "Nilufar Yunusova",
-                      "email":  "nilufar@cliffs.uz",
-                      "phone":  "+998 90 333 33 33",
-                      "passwordHash":  "db8dc7e2c28ed9140286d60d4f63bc47:9a30d92f0774e7d5712fe1e29dc951f59115ff3703df11ffe7a59dcf08c3f30bfc8b50e0665ba84346696b8be0df2fb3eb8848a1c87ae99d4d21e8b8fb37764f",
-                      "avatarUrl":  "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
-                      "bio":  "TOPIK va koreys tili grammatikasi boвЂyicha intensiv kurslar olib boradi.",
-                      "city":  "Qarshi",
-                      "headline":  "Koreys tili va TOPIK mentor",
-                      "subject":  "Korean",
-                      "groupIds":  [
-                                       "grp_korean"
-                                   ],
-                      "linkedStudentIds":  [
-
-                                           ],
-                      "progressScore":  0,
-                      "attendanceRate":  0,
-                      "createdAt":  "2026-04-01T16:06:04.956Z",
-                      "updatedAt":  "2026-04-01T16:06:04.956Z"
-                  },
-                  {
-                      "id":  "usr_student_aziz",
-                      "role":  "student",
-                      "fullName":  "Azizbek Qodirov",
-                      "email":  "aziz@cliffs.uz",
-                      "phone":  "+998 90 444 44 44",
-                      "passwordHash":  "9e44e24a119cf1abc9766965620fa245:9bf393189d6b7456bed887d4baf52dacf02524f32ec6abad10d5f044fb73d0fbe32874bfb08b50a97a7dfe6dfe80a16f885e93129bb9fc191d8bcfbe8d2bb26c",
-                      "avatarUrl":  "https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
-                      "bio":  "IELTS 7+ maqsad qilgan, speaking va writing ustida ishlayotgan oвЂquvchi.",
-                      "city":  "Qarshi",
-                      "headline":  "Target IELTS 7.0",
-                      "subject":  "English",
-                      "groupIds":  [
-                                       "grp_ielts"
-                                   ],
-                      "linkedStudentIds":  [
-
-                                           ],
-                      "progressScore":  81,
-                      "attendanceRate":  93,
-                      "createdAt":  "2026-04-01T16:06:04.956Z",
-                      "updatedAt":  "2026-04-01T16:06:04.956Z"
-                  },
-                  {
-                      "id":  "usr_student_mahliyo",
-                      "role":  "student",
-                      "fullName":  "Mahliyo Ruzieva",
-                      "email":  "mahliyo@cliffs.uz",
-                      "phone":  "+998 90 555 55 55",
-                      "passwordHash":  "c21bde659dfd89ef4e630a772629460c:c3c58156e9718b55d52af643339f4ca0fed8b0a4c4963fa3550d2a2c6a32f79447ac0ad34325557a7547993bdb5d4243dd37fed635dadf42d5eca0a6815db9b4",
-                      "avatarUrl":  "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
-                      "bio":  "Milliy sertifikat va oliygoh imtihonlari uchun matematika tayyorlovida.",
-                      "city":  "Qarshi",
-                      "headline":  "Matematika master group aвЂzosi",
-                      "subject":  "Mathematics",
-                      "groupIds":  [
-                                       "grp_math"
-                                   ],
-                      "linkedStudentIds":  [
-
-                                           ],
-                      "progressScore":  77,
-                      "attendanceRate":  89,
-                      "createdAt":  "2026-04-01T16:06:04.956Z",
-                      "updatedAt":  "2026-04-01T16:06:04.956Z"
-                  },
-                  {
-                      "id":  "usr_student_dilnoza",
-                      "role":  "student",
-                      "fullName":  "Dilnoza Egamberdieva",
-                      "email":  "dilnoza@cliffs.uz",
-                      "phone":  "+998 90 666 66 66",
-                      "passwordHash":  "ec4277e9b767adb657d5e697f8cd44a9:ad25662e66beae4e2aa9bc253d432e2c77e45833cb5eede336ed77b1b9e4039035327a401a98896c03b78c14667f03726cb256c616f11ccfea2aa355854a09c8",
-                      "avatarUrl":  "https://images.unsplash.com/photo-1546961329-78bef0414d7c?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
-                      "bio":  "Koreys tilini noldan oвЂrganayotgan, TOPIK target bilan shugвЂullanayotgan oвЂquvchi.",
-                      "city":  "Qarshi",
-                      "headline":  "TOPIK boshlangвЂich bosqich",
-                      "subject":  "Korean",
-                      "groupIds":  [
-                                       "grp_korean"
-                                   ],
-                      "linkedStudentIds":  [
-
-                                           ],
-                      "progressScore":  69,
-                      "attendanceRate":  91,
-                      "createdAt":  "2026-04-01T16:06:04.956Z",
-                      "updatedAt":  "2026-04-01T16:06:04.956Z"
-                  },
-                  {
-                      "id":  "usr_parent",
-                      "role":  "parent",
-                      "fullName":  "Nargiza Qodirova",
-                      "email":  "parent@cliffs.uz",
-                      "phone":  "+998 90 777 77 77",
-                      "passwordHash":  "2345a23b9e885d9c13a320ffbe3d742d:0e9a7445038944c81a9e4b76bf6d7de8775a4def3e3acf0e9c9f12a95642a17d0fa08eb400706cd6a6cd19fd126d944cea87773d0e6385630e9a65cc95eb39d0",
-                      "avatarUrl":  "https://images.unsplash.com/photo-1544005316-04ce1d2d9d2d?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
-                      "bio":  "Farzandining dars jarayoni va davomati boвЂyicha monitoring yurituvchi ota-ona.",
-                      "city":  "Qarshi",
-                      "headline":  "Azizbekning ota-onasi",
-                      "subject":  "Monitoring",
-                      "groupIds":  [
-
-                                   ],
-                      "linkedStudentIds":  [
-                                               "usr_student_aziz"
-                                           ],
-                      "progressScore":  0,
-                      "attendanceRate":  0,
-                      "createdAt":  "2026-04-01T16:06:04.956Z",
-                      "updatedAt":  "2026-04-01T16:06:04.956Z"
-                  }
-              ],
-    "groups":  [
-                   {
-                       "id":  "grp_ielts",
-                       "name":  "IELTS Pro 7+",
-                       "code":  "ENG-IELTS-01",
-                       "subject":  "English",
-                       "level":  "Upper-Intermediate",
-                       "teacherId":  "usr_teacher_sarvinoz",
-                       "description":  "Speaking, writing va mock-exam markazlashgan premium IELTS guruh.",
-                       "capacity":  18,
-                       "studentIds":  [
-                                          "usr_student_aziz"
-                                      ],
-                       "coverUrl":  "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format\u0026fit=crop\u0026w=1200\u0026q=80",
-                       "tags":  [
-                                    "IELTS",
-                                    "Speaking club",
-                                    "Online+Offline"
-                                ],
-                       "mode":  "Hybrid",
-                       "roomName":  "cliffs-ielts-pro",
-                       "createdAt":  "2026-04-01T16:06:04.956Z",
-                       "updatedAt":  "2026-04-01T16:06:04.956Z"
-                   },
-                   {
-                       "id":  "grp_math",
-                       "name":  "Math Master",
-                       "code":  "MATH-ABT-02",
-                       "subject":  "Mathematics",
-                       "level":  "Advanced",
-                       "teacherId":  "usr_teacher_behruz",
-                       "description":  "Milliy sertifikat, abituriyent va olimpiada elementlari bilan kuchaytirilgan guruh.",
-                       "capacity":  20,
-                       "studentIds":  [
-                                          "usr_student_mahliyo"
-                                      ],
-                       "coverUrl":  "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format\u0026fit=crop\u0026w=1200\u0026q=80",
-                       "tags":  [
-                                    "Abituriyent",
-                                    "Sertifikat",
-                                    "Problem solving"
-                                ],
-                       "mode":  "Offline+Online",
-                       "roomName":  "cliffs-math-master",
-                       "createdAt":  "2026-04-01T16:06:04.956Z",
-                       "updatedAt":  "2026-04-01T16:06:04.956Z"
-                   },
-                   {
-                       "id":  "grp_korean",
-                       "name":  "Korean Start",
-                       "code":  "KOR-TOPIK-03",
-                       "subject":  "Korean",
-                       "level":  "Beginner",
-                       "teacherId":  "usr_teacher_nilufar",
-                       "description":  "Hangul, grammatika va nutq koвЂnikmalarini tez rivojlantirishga qaratilgan guruh.",
-                       "capacity":  16,
-                       "studentIds":  [
-                                          "usr_student_dilnoza"
-                                      ],
-                       "coverUrl":  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format\u0026fit=crop\u0026w=1200\u0026q=80",
-                       "tags":  [
-                                    "TOPIK",
-                                    "Starter",
-                                    "Conversation"
-                                ],
-                       "mode":  "Online",
-                       "roomName":  "cliffs-korean-start",
-                       "createdAt":  "2026-04-01T16:06:04.956Z",
-                       "updatedAt":  "2026-04-01T16:06:04.956Z"
-                   }
-               ],
-    "schedules":  [
-                      {
-                          "id":  "sch_ielts_1",
-                          "groupId":  "grp_ielts",
-                          "day":  "Dushanba",
-                          "startTime":  "18:30",
-                          "endTime":  "20:00",
-                          "mode":  "Online",
-                          "classroom":  "Zoom Room A",
-                          "title":  "Speaking \u0026 Writing Intensive",
-                          "createdAt":  "2026-04-01T16:06:04.956Z",
-                          "updatedAt":  "2026-04-01T16:06:04.956Z"
-                      },
-                      {
-                          "id":  "sch_ielts_2",
-                          "groupId":  "grp_ielts",
-                          "day":  "Payshanba",
-                          "startTime":  "18:30",
-                          "endTime":  "20:00",
-                          "mode":  "Offline",
-                          "classroom":  "Room 201",
-                          "title":  "Mock Exam Workshop",
-                          "createdAt":  "2026-04-01T16:06:04.956Z",
-                          "updatedAt":  "2026-04-01T16:06:04.956Z"
-                      },
-                      {
-                          "id":  "sch_math_1",
-                          "groupId":  "grp_math",
-                          "day":  "Seshanba",
-                          "startTime":  "17:00",
-                          "endTime":  "18:30",
-                          "mode":  "Offline",
-                          "classroom":  "Room 104",
-                          "title":  "Advanced Algebra",
-                          "createdAt":  "2026-04-01T16:06:04.956Z",
-                          "updatedAt":  "2026-04-01T16:06:04.956Z"
-                      },
-                      {
-                          "id":  "sch_math_2",
-                          "groupId":  "grp_math",
-                          "day":  "Juma",
-                          "startTime":  "17:00",
-                          "endTime":  "18:30",
-                          "mode":  "Online",
-                          "classroom":  "Virtual Board",
-                          "title":  "Test Analysis",
-                          "createdAt":  "2026-04-01T16:06:04.956Z",
-                          "updatedAt":  "2026-04-01T16:06:04.956Z"
-                      },
-                      {
-                          "id":  "sch_korean_1",
-                          "groupId":  "grp_korean",
-                          "day":  "Chorshanba",
-                          "startTime":  "19:00",
-                          "endTime":  "20:20",
-                          "mode":  "Online",
-                          "classroom":  "Video Room C",
-                          "title":  "Grammar \u0026 Conversation",
-                          "createdAt":  "2026-04-01T16:06:04.956Z",
-                          "updatedAt":  "2026-04-01T16:06:04.956Z"
-                      },
-                      {
-                          "id":  "sch_korean_2",
-                          "groupId":  "grp_korean",
-                          "day":  "Shanba",
-                          "startTime":  "11:00",
-                          "endTime":  "12:20",
-                          "mode":  "Online",
-                          "classroom":  "Video Room C",
-                          "title":  "Listening Practice",
-                          "createdAt":  "2026-04-01T16:06:04.956Z",
-                          "updatedAt":  "2026-04-01T16:06:04.956Z"
-                      }
-                  ],
-    "lessons":  [
-                    {
-                        "id":  "les_ielts_1",
-                        "groupId":  "grp_ielts",
-                        "teacherId":  "usr_teacher_sarvinoz",
-                        "title":  "Task 2 Essay Structure",
-                        "summary":  "Band descriptor asosida kirish, body va conclusion yozish sxemasi.",
-                        "date":  "2026-04-03T16:06:05.120Z",
-                        "resourceUrl":  "https://ieltsliz.com/ielts-writing-task-2/",
-                        "homework":  "Advantages/Disadvantages mavzusida 260+ soвЂzlik essay yozing.",
-                        "status":  "Upcoming",
-                        "createdAt":  "2026-04-01T16:06:04.956Z",
-                        "updatedAt":  "2026-04-01T16:06:04.956Z"
-                    },
-                    {
-                        "id":  "les_math_1",
-                        "groupId":  "grp_math",
-                        "teacherId":  "usr_teacher_behruz",
-                        "title":  "Logarifm masalalari",
-                        "summary":  "Logarifmik tenglamalar va ifodalarni soddalashtirish usullari.",
-                        "date":  "2026-04-02T16:06:05.120Z",
-                        "resourceUrl":  "https://www.khanacademy.org/math/algebra2/exponential-and-logarithmic-functions",
-                        "homework":  "18 ta aralash misol va 1 ta mini test.",
-                        "status":  "Upcoming",
-                        "createdAt":  "2026-04-01T16:06:04.956Z",
-                        "updatedAt":  "2026-04-01T16:06:04.956Z"
-                    },
-                    {
-                        "id":  "les_korean_1",
-                        "groupId":  "grp_korean",
-                        "teacherId":  "usr_teacher_nilufar",
-                        "title":  "Hangul review \u0026 self introduction",
-                        "summary":  "OвЂzingizni koreys tilida tanishtirish va oddiy gap tuzish.",
-                        "date":  "2026-04-04T16:06:05.120Z",
-                        "resourceUrl":  "https://www.howtostudykorean.com/",
-                        "homework":  "OвЂzingiz haqingizda 8 gaplik audio yozib yuboring.",
-                        "status":  "Upcoming",
-                        "createdAt":  "2026-04-01T16:06:04.956Z",
-                        "updatedAt":  "2026-04-01T16:06:04.956Z"
-                    }
-                ],
-    "messages":  [
-                     {
-                         "id":  "msg_1",
-                         "groupId":  "grp_ielts",
-                         "authorId":  "usr_teacher_sarvinoz",
-                         "text":  "Bugun speaking mock uchun kamera va mikrofonni tekshirib kelinglar.",
-                         "createdAt":  "2026-04-01T08:06:05.120Z"
-                     },
-                     {
-                         "id":  "msg_2",
-                         "groupId":  "grp_ielts",
-                         "authorId":  "usr_student_aziz",
-                         "text":  "Task 2 template faylini ham yuborib qoвЂysangiz, ustoz.",
-                         "createdAt":  "2026-04-01T08:36:05.120Z"
-                     },
-                     {
-                         "id":  "msg_3",
-                         "groupId":  "grp_math",
-                         "authorId":  "usr_teacher_behruz",
-                         "text":  "Juma kuni online tahlil darsida kechagi testni koвЂrib chiqamiz.",
-                         "createdAt":  "2026-04-01T07:06:05.120Z"
-                     },
-                     {
-                         "id":  "msg_4dc56be8aacc",
-                         "groupId":  "grp_ielts",
-                         "authorId":  "usr_admin",
-                         "text":  "salom",
-                         "createdAt":  "2026-04-01T16:10:12.601Z"
-                     }
-                 ]
+{
+  "meta": {
+    "seededAt": "2026-04-01T16:06:04.956Z",
+    "updatedAt": "2026-04-01T17:52:35.460Z",
+    "version": 1,
+    "storage": "file"
+  },
+  "settings": {
+    "brand": {
+      "name": "Cliffs",
+      "logoUrl": "",
+      "faviconUrl": "",
+      "tagline": "Qarshidagi zamonaviy o'quv markazi"
+    },
+    "theme": {
+      "primary": "#16c4b7",
+      "secondary": "#07111f",
+      "accent": "#ff8c42",
+      "background": "#f3f6fb",
+      "surface": "#ffffff",
+      "navbar": "#081421",
+      "text": "#0f172a",
+      "muted": "#64748b",
+      "ring": "#38bdf8",
+      "footer": "#020913"
+    },
+    "hero": {
+      "title": "Cliffs bilan Qarshida zamonaviy ta'lim muhitiga qo'shiling",
+      "subtitle": "Ingliz tili, matematika va boshqa yo'nalishlarda oflayn hamda onlayn darslar, guruh yozishmalari, ota-ona kuzatuvi va videodarslar bir joyda.",
+      "primaryCta": "Guruh tanlash",
+      "secondaryCta": "O'qituvchilarni ko'rish",
+      "videoUrl": "https://assets.mixkit.co/videos/preview/mixkit-students-working-in-a-modern-school-library-43552-large.mp4",
+      "posterUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80",
+      "stats": [
+        {
+          "value": "4+",
+          "label": "Asosiy yo'nalish"
+        },
+        {
+          "value": "12+",
+          "label": "Aktiv guruh"
+        },
+        {
+          "value": "95%",
+          "label": "Davomat va nazorat"
+        }
+      ]
+    },
+    "contact": {
+      "phone": "+998 90 123 45 67",
+      "telegram": "@cliffs_qarshi",
+      "email": "info@cliffs.uz",
+      "address": "Qarshi shahri, Nasaf ko'chasi, 17-uy"
+    },
+    "about": {
+      "story": "Cliffs o'quv markazi zamonaviy pedagogika, kuchli mentorlik va real natijaga yo'naltirilgan dasturlar orqali o'quvchilar, ustozlar va ota-onalarni yagona platformada birlashtiradi.",
+      "mission": "Har bir guruhni o'lchab boshqarish, har bir o'quvchini kuzatish va har bir darsni premium tajribaga aylantirish."
+    },
+    "features": [
+      "Har bir guruh uchun alohida ustoz va aniq jadval",
+      "Masofaviy videodars va guruh yozishmalari",
+      "Ota-ona uchun qulay kuzatuv sahifasi",
+      "Telefonga mos va tartibli foydalanish muhiti"
+    ],
+    "testimonials": [
+      {
+        "name": "Zarnigor opa",
+        "role": "Ota-ona",
+        "quote": "Farzandim jadvali, davomati va guruh faoliyatini bir joydan ko'rishimiz juda qulay bo'ldi."
+      },
+      {
+        "name": "Azizbek",
+        "role": "O'quvchi",
+        "quote": "Chat, dars materiallari va videoqo'ng'iroqlar bitta tizimda bo'lgani uchun guruhimiz juda tartibli."
+      },
+      {
+        "name": "Sarvinoz ustoz",
+        "role": "O'qituvchi",
+        "quote": "Onlayn dars paytida faqat o'z guruhim qatnashadi, bu esa platformani ancha professional qilgan."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Kimlar video darsga kira oladi?",
+        "answer": "Faqat tanlangan guruhning o'qituvchisi, o'quvchilari va admin."
+      },
+      {
+        "question": "Ota-ona nimalarni ko'ra oladi?",
+        "answer": "Farzandining jadvali, davomati, progressi va bog'langan guruhlari haqidagi ma'lumotlarni."
+      },
+      {
+        "question": "Barcha media qayerga yuklanadi?",
+        "answer": "Cloudinary API sozlangandan so'ng rasm va videolar to'g'ridan-to'g'ri bulutga yuklanadi."
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "updatedAt": "2026-04-01T17:52:35.460Z",
+    "themeModes": {
+      "light": {
+        "primary": "#16c4b7",
+        "secondary": "#07111f",
+        "accent": "#ff8c42",
+        "background": "#f3f6fb",
+        "surface": "#ffffff",
+        "navbar": "#081421",
+        "text": "#0f172a",
+        "muted": "#64748b",
+        "ring": "#38bdf8",
+        "footer": "#020913"
+      },
+      "dark": {
+        "primary": "#41dfd3",
+        "secondary": "#eef6ff",
+        "accent": "#ffb666",
+        "background": "#07111b",
+        "surface": "#0f1a2b",
+        "navbar": "#040b15",
+        "text": "#ecf3ff",
+        "muted": "#93a4bd",
+        "ring": "#7dd3fc",
+        "footer": "#02060c"
+      }
+    },
+    "defaultThemeMode": "light"
+  },
+  "users": [
+    {
+      "id": "usr_admin",
+      "role": "admin",
+      "fullName": "Cliffs Administrator",
+      "email": "admin@cliffs.uz",
+      "phone": "+998 90 000 00 00",
+      "passwordHash": "a994f088c45bf7e42ef6e817f10e1c9c:a9ed20e8df5855d3a8c9dd50db17a53a679a14d0eb85350d8aaed66d6a4501125bcd6d0e496896a6c9cf58e3d8e87c9355d3002f63b9aaa23466b62177fdae34",
+      "avatarUrl": "https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=400&q=80",
+      "bio": "Platforma, branding va guruh boshqaruvi uchun mas'ul administrator.",
+      "city": "Qarshi",
+      "headline": "Barcha sahifalar va o'quv oqimlari nazorati",
+      "subject": "Management",
+      "groupIds": [],
+      "linkedStudentIds": [],
+      "progressScore": 0,
+      "attendanceRate": 0,
+      "createdAt": "2026-04-01T16:06:04.956Z",
+      "updatedAt": "2026-04-01T16:06:04.956Z",
+      "username": "admin"
+    },
+    {
+      "id": "usr_teacher_sarvinoz",
+      "role": "teacher",
+      "fullName": "Sarvinoz Xudoynazarova",
+      "email": "sarvinoz@cliffs.uz",
+      "phone": "+998 90 111 11 11",
+      "passwordHash": "1d477d3b6b43f262e188b212da1a5395:d10f4b15873d323a65e4ab131bea3ec2e06e918bb8450491ee2b45ac5d12940644ca3e6360c150d7b06535f017b8df6dbe591331e654815f9986cb98250e8467",
+      "avatarUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
+      "bio": "IELTS va General English bo'yicha 8 yillik tajribaga ega ustoz.",
+      "city": "Qarshi",
+      "headline": "IELTS mentor va speaking coach",
+      "subject": "English",
+      "groupIds": [
+        "grp_ielts"
+      ],
+      "linkedStudentIds": [],
+      "progressScore": 0,
+      "attendanceRate": 0,
+      "createdAt": "2026-04-01T16:06:04.956Z",
+      "updatedAt": "2026-04-01T16:06:04.956Z",
+      "username": "sarvinoz"
+    },
+    {
+      "id": "usr_teacher_behruz",
+      "role": "teacher",
+      "fullName": "Behruz Rahmatov",
+      "email": "behruz@cliffs.uz",
+      "phone": "+998 90 222 22 22",
+      "passwordHash": "f5f75d7fe40a6b2c5e24078128606843:5cb37274971a4b43ab7c4bc9fa90f5e63a47d1bbcb5260689629099c3b6fb8dcafece8f4c3249dca154f1081f5a599ab840cb1bd9851debac5368a471fdee150",
+      "avatarUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
+      "bio": "Matematika va abituriyent tayyorlov bo'yicha tizimli metodika muallifi.",
+      "city": "Qarshi",
+      "headline": "Matematika va SAT foundation mentor",
+      "subject": "Mathematics",
+      "groupIds": [
+        "grp_math"
+      ],
+      "linkedStudentIds": [],
+      "progressScore": 0,
+      "attendanceRate": 0,
+      "createdAt": "2026-04-01T16:06:04.956Z",
+      "updatedAt": "2026-04-01T16:06:04.956Z",
+      "username": "behruz"
+    },
+    {
+      "id": "usr_teacher_nilufar",
+      "role": "teacher",
+      "fullName": "Nilufar Yunusova",
+      "email": "nilufar@cliffs.uz",
+      "phone": "+998 90 333 33 33",
+      "passwordHash": "db8dc7e2c28ed9140286d60d4f63bc47:9a30d92f0774e7d5712fe1e29dc951f59115ff3703df11ffe7a59dcf08c3f30bfc8b50e0665ba84346696b8be0df2fb3eb8848a1c87ae99d4d21e8b8fb37764f",
+      "avatarUrl": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=400&q=80",
+      "bio": "TOPIK va koreys tili grammatikasi bo'yicha intensiv kurslar olib boradi.",
+      "city": "Qarshi",
+      "headline": "Koreys tili va TOPIK mentor",
+      "subject": "Korean",
+      "groupIds": [
+        "grp_korean"
+      ],
+      "linkedStudentIds": [],
+      "progressScore": 0,
+      "attendanceRate": 0,
+      "createdAt": "2026-04-01T16:06:04.956Z",
+      "updatedAt": "2026-04-01T16:06:04.956Z",
+      "username": "nilufar"
+    },
+    {
+      "id": "usr_student_aziz",
+      "role": "student",
+      "fullName": "Azizbek Qodirov",
+      "email": "aziz@cliffs.uz",
+      "phone": "+998 90 444 44 44",
+      "passwordHash": "9e44e24a119cf1abc9766965620fa245:9bf393189d6b7456bed887d4baf52dacf02524f32ec6abad10d5f044fb73d0fbe32874bfb08b50a97a7dfe6dfe80a16f885e93129bb9fc191d8bcfbe8d2bb26c",
+      "avatarUrl": "https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=400&q=80",
+      "bio": "IELTS 7+ maqsad qilgan, speaking va writing ustida ishlayotgan o'quvchi.",
+      "city": "Qarshi",
+      "headline": "Target IELTS 7.0",
+      "subject": "English",
+      "groupIds": [
+        "grp_ielts"
+      ],
+      "linkedStudentIds": [],
+      "progressScore": 81,
+      "attendanceRate": 93,
+      "createdAt": "2026-04-01T16:06:04.956Z",
+      "updatedAt": "2026-04-01T16:06:04.956Z",
+      "username": "aziz"
+    },
+    {
+      "id": "usr_student_mahliyo",
+      "role": "student",
+      "fullName": "Mahliyo Ruzieva",
+      "email": "mahliyo@cliffs.uz",
+      "phone": "+998 90 555 55 55",
+      "passwordHash": "c21bde659dfd89ef4e630a772629460c:c3c58156e9718b55d52af643339f4ca0fed8b0a4c4963fa3550d2a2c6a32f79447ac0ad34325557a7547993bdb5d4243dd37fed635dadf42d5eca0a6815db9b4",
+      "avatarUrl": "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=400&q=80",
+      "bio": "Milliy sertifikat va oliygoh imtihonlari uchun matematika tayyorlovida.",
+      "city": "Qarshi",
+      "headline": "Matematika master guruhi a'zosi",
+      "subject": "Mathematics",
+      "groupIds": [
+        "grp_math"
+      ],
+      "linkedStudentIds": [],
+      "progressScore": 77,
+      "attendanceRate": 89,
+      "createdAt": "2026-04-01T16:06:04.956Z",
+      "updatedAt": "2026-04-01T16:06:04.956Z",
+      "username": "mahliyo"
+    },
+    {
+      "id": "usr_student_dilnoza",
+      "role": "student",
+      "fullName": "Dilnoza Egamberdieva",
+      "email": "dilnoza@cliffs.uz",
+      "phone": "+998 90 666 66 66",
+      "passwordHash": "ec4277e9b767adb657d5e697f8cd44a9:ad25662e66beae4e2aa9bc253d432e2c77e45833cb5eede336ed77b1b9e4039035327a401a98896c03b78c14667f03726cb256c616f11ccfea2aa355854a09c8",
+      "avatarUrl": "https://images.unsplash.com/photo-1546961329-78bef0414d7c?auto=format&fit=crop&w=400&q=80",
+      "bio": "Koreys tilini noldan o'rganayotgan, TOPIK target bilan shug'ullanayotgan o'quvchi.",
+      "city": "Qarshi",
+      "headline": "TOPIK boshlang'ich bosqich",
+      "subject": "Korean",
+      "groupIds": [
+        "grp_korean"
+      ],
+      "linkedStudentIds": [],
+      "progressScore": 69,
+      "attendanceRate": 91,
+      "createdAt": "2026-04-01T16:06:04.956Z",
+      "updatedAt": "2026-04-01T16:06:04.956Z",
+      "username": "dilnoza"
+    },
+    {
+      "id": "usr_parent",
+      "role": "parent",
+      "fullName": "Nargiza Qodirova",
+      "email": "parent@cliffs.uz",
+      "phone": "+998 90 777 77 77",
+      "passwordHash": "2345a23b9e885d9c13a320ffbe3d742d:0e9a7445038944c81a9e4b76bf6d7de8775a4def3e3acf0e9c9f12a95642a17d0fa08eb400706cd6a6cd19fd126d944cea87773d0e6385630e9a65cc95eb39d0",
+      "avatarUrl": "https://images.unsplash.com/photo-1544005316-04ce1d2d9d2d?auto=format&fit=crop&w=400&q=80",
+      "bio": "Farzandining dars jarayoni va davomati bo'yicha monitoring yurituvchi ota-ona.",
+      "city": "Qarshi",
+      "headline": "Azizbekning ota-onasi",
+      "subject": "Monitoring",
+      "groupIds": [],
+      "linkedStudentIds": [
+        "usr_student_aziz"
+      ],
+      "progressScore": 0,
+      "attendanceRate": 0,
+      "createdAt": "2026-04-01T16:06:04.956Z",
+      "updatedAt": "2026-04-01T16:06:04.956Z",
+      "username": "parent"
+    }
+  ],
+  "groups": [
+    {
+      "id": "grp_ielts",
+      "name": "IELTS Pro 7+",
+      "code": "ENG-IELTS-01",
+      "subject": "English",
+      "level": "Upper-Intermediate",
+      "teacherId": "usr_teacher_sarvinoz",
+      "description": "Speaking, writing va mock-exam markazlashgan premium IELTS guruh.",
+      "capacity": 18,
+      "studentIds": [
+        "usr_student_aziz"
+      ],
+      "coverUrl": "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "IELTS",
+        "Speaking club",
+        "Online+Offline"
+      ],
+      "mode": "Hybrid",
+      "roomName": "cliffs-ielts-pro",
+      "createdAt": "2026-04-01T16:06:04.956Z",
+      "updatedAt": "2026-04-01T16:06:04.956Z"
+    },
+    {
+      "id": "grp_math",
+      "name": "Math Master",
+      "code": "MATH-ABT-02",
+      "subject": "Mathematics",
+      "level": "Advanced",
+      "teacherId": "usr_teacher_behruz",
+      "description": "Milliy sertifikat, abituriyent va olimpiada elementlari bilan kuchaytirilgan guruh.",
+      "capacity": 20,
+      "studentIds": [
+        "usr_student_mahliyo"
+      ],
+      "coverUrl": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Abituriyent",
+        "Sertifikat",
+        "Problem solving"
+      ],
+      "mode": "Offline+Online",
+      "roomName": "cliffs-math-master",
+      "createdAt": "2026-04-01T16:06:04.956Z",
+      "updatedAt": "2026-04-01T16:06:04.956Z"
+    },
+    {
+      "id": "grp_korean",
+      "name": "Korean Start",
+      "code": "KOR-TOPIK-03",
+      "subject": "Korean",
+      "level": "Beginner",
+      "teacherId": "usr_teacher_nilufar",
+      "description": "Hangul, grammatika va nutq ko'nikmalarini tez rivojlantirishga qaratilgan guruh.",
+      "capacity": 16,
+      "studentIds": [
+        "usr_student_dilnoza"
+      ],
+      "coverUrl": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "TOPIK",
+        "Starter",
+        "Conversation"
+      ],
+      "mode": "Online",
+      "roomName": "cliffs-korean-start",
+      "createdAt": "2026-04-01T16:06:04.956Z",
+      "updatedAt": "2026-04-01T16:06:04.956Z"
+    }
+  ],
+  "schedules": [
+    {
+      "id": "sch_ielts_1",
+      "groupId": "grp_ielts",
+      "day": "Dushanba",
+      "startTime": "18:30",
+      "endTime": "20:00",
+      "mode": "Online",
+      "classroom": "Zoom Room A",
+      "title": "Speaking & Writing Intensive",
+      "createdAt": "2026-04-01T16:06:04.956Z",
+      "updatedAt": "2026-04-01T16:06:04.956Z"
+    },
+    {
+      "id": "sch_ielts_2",
+      "groupId": "grp_ielts",
+      "day": "Payshanba",
+      "startTime": "18:30",
+      "endTime": "20:00",
+      "mode": "Offline",
+      "classroom": "Room 201",
+      "title": "Mock Exam Workshop",
+      "createdAt": "2026-04-01T16:06:04.956Z",
+      "updatedAt": "2026-04-01T16:06:04.956Z"
+    },
+    {
+      "id": "sch_math_1",
+      "groupId": "grp_math",
+      "day": "Seshanba",
+      "startTime": "17:00",
+      "endTime": "18:30",
+      "mode": "Offline",
+      "classroom": "Room 104",
+      "title": "Advanced Algebra",
+      "createdAt": "2026-04-01T16:06:04.956Z",
+      "updatedAt": "2026-04-01T16:06:04.956Z"
+    },
+    {
+      "id": "sch_math_2",
+      "groupId": "grp_math",
+      "day": "Juma",
+      "startTime": "17:00",
+      "endTime": "18:30",
+      "mode": "Online",
+      "classroom": "Virtual Board",
+      "title": "Test Analysis",
+      "createdAt": "2026-04-01T16:06:04.956Z",
+      "updatedAt": "2026-04-01T16:06:04.956Z"
+    },
+    {
+      "id": "sch_korean_1",
+      "groupId": "grp_korean",
+      "day": "Chorshanba",
+      "startTime": "19:00",
+      "endTime": "20:20",
+      "mode": "Online",
+      "classroom": "Video Room C",
+      "title": "Grammar & Conversation",
+      "createdAt": "2026-04-01T16:06:04.956Z",
+      "updatedAt": "2026-04-01T16:06:04.956Z"
+    },
+    {
+      "id": "sch_korean_2",
+      "groupId": "grp_korean",
+      "day": "Shanba",
+      "startTime": "11:00",
+      "endTime": "12:20",
+      "mode": "Online",
+      "classroom": "Video Room C",
+      "title": "Listening Practice",
+      "createdAt": "2026-04-01T16:06:04.956Z",
+      "updatedAt": "2026-04-01T16:06:04.956Z"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "les_ielts_1",
+      "groupId": "grp_ielts",
+      "teacherId": "usr_teacher_sarvinoz",
+      "title": "Task 2 Essay Structure",
+      "summary": "Band descriptor asosida kirish, body va conclusion yozish sxemasi.",
+      "date": "2026-04-03T16:06:05.120Z",
+      "resourceUrl": "https://ieltsliz.com/ielts-writing-task-2/",
+      "homework": "Advantages/Disadvantages mavzusida 260+ so'zlik essay yozing.",
+      "status": "Upcoming",
+      "createdAt": "2026-04-01T16:06:04.956Z",
+      "updatedAt": "2026-04-01T16:06:04.956Z"
+    },
+    {
+      "id": "les_math_1",
+      "groupId": "grp_math",
+      "teacherId": "usr_teacher_behruz",
+      "title": "Logarifm masalalari",
+      "summary": "Logarifmik tenglamalar va ifodalarni soddalashtirish usullari.",
+      "date": "2026-04-02T16:06:05.120Z",
+      "resourceUrl": "https://www.khanacademy.org/math/algebra2/exponential-and-logarithmic-functions",
+      "homework": "18 ta aralash misol va 1 ta mini test.",
+      "status": "Upcoming",
+      "createdAt": "2026-04-01T16:06:04.956Z",
+      "updatedAt": "2026-04-01T16:06:04.956Z"
+    },
+    {
+      "id": "les_korean_1",
+      "groupId": "grp_korean",
+      "teacherId": "usr_teacher_nilufar",
+      "title": "Hangul review & self introduction",
+      "summary": "O'zingizni koreys tilida tanishtirish va oddiy gap tuzish.",
+      "date": "2026-04-04T16:06:05.120Z",
+      "resourceUrl": "https://www.howtostudykorean.com/",
+      "homework": "O'zingiz haqingizda 8 gaplik audio yozib yuboring.",
+      "status": "Upcoming",
+      "createdAt": "2026-04-01T16:06:04.956Z",
+      "updatedAt": "2026-04-01T16:06:04.956Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg_1",
+      "groupId": "grp_ielts",
+      "authorId": "usr_teacher_sarvinoz",
+      "text": "Bugun speaking mock uchun kamera va mikrofonni tekshirib kelinglar.",
+      "createdAt": "2026-04-01T08:06:05.120Z"
+    },
+    {
+      "id": "msg_2",
+      "groupId": "grp_ielts",
+      "authorId": "usr_student_aziz",
+      "text": "Task 2 template faylini ham yuborib qo'ysangiz, ustoz.",
+      "createdAt": "2026-04-01T08:36:05.120Z"
+    },
+    {
+      "id": "msg_3",
+      "groupId": "grp_math",
+      "authorId": "usr_teacher_behruz",
+      "text": "Juma kuni onlayn tahlil darsida kechagi testni ko'rib chiqamiz.",
+      "createdAt": "2026-04-01T07:06:05.120Z"
+    },
+    {
+      "id": "msg_4dc56be8aacc",
+      "groupId": "grp_ielts",
+      "authorId": "usr_admin",
+      "text": "salom",
+      "createdAt": "2026-04-01T16:10:12.601Z"
+    }
+  ]
 }

@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const http = require('http');
 const crypto = require('crypto');
+const dns = require('dns');
 const express = require('express');
 const { MongoClient } = require('mongodb');
 const { Server } = require('socket.io');
@@ -16,6 +17,8 @@ const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7;
 const MONGODB_URI = process.env.MONGODB_URI || '';
 const MONGODB_DIRECT_URI = process.env.MONGODB_DIRECT_URI || process.env.MONGODB_URI_FALLBACK || '';
 const MONGODB_DB_NAME = process.env.MONGODB_DB_NAME || 'cliffs';
+const MONGO_DNS_TIMEOUT_MS = Number(process.env.MONGODB_DNS_TIMEOUT_MS || 1800);
+const MONGO_CONNECT_TIMEOUT_MS = Number(process.env.MONGODB_CONNECT_TIMEOUT_MS || 2500);
 const SHOW_DEMO_ACCOUNTS = isTruthy(process.env.SHOW_DEMO_ACCOUNTS);
 
 const DEMO_ACCOUNTS = [
@@ -920,6 +923,7 @@ function uniqueUsername(state, candidates) {
 
 function normalizeState(state) {
   state.meta = state.meta || { createdAt: nowIso(), updatedAt: nowIso(), version: 1 };
+  state.settings = normalizeSettings(state.settings);
   state.users = state.users || [];
   state.groups = state.groups || [];
   state.schedules = state.schedules || [];
@@ -938,6 +942,69 @@ function ensureUsernames(state) {
       user.username = slugifyUsername(user.username);
     }
   }
+}
+
+function getDefaultThemeModes() {
+  return {
+    light: {
+      primary: '#16c4b7',
+      secondary: '#07111f',
+      accent: '#ff8c42',
+      background: '#f6f8fb',
+      surface: '#ffffff',
+      navbar: '#081421',
+      text: '#0f172a',
+      muted: '#64748b',
+      ring: '#38bdf8',
+      footer: '#020913'
+    },
+    dark: {
+      primary: '#41dfd3',
+      secondary: '#eef6ff',
+      accent: '#ffb666',
+      background: '#07111b',
+      surface: '#0f1a2b',
+      navbar: '#040b15',
+      text: '#ecf3ff',
+      muted: '#93a4bd',
+      ring: '#7dd3fc',
+      footer: '#02060c'
+    }
+  };
+}
+
+function normalizeThemePalette(palette, fallback) {
+  return {
+    ...fallback,
+    ...(palette || {})
+  };
+}
+
+function normalizeSettings(settings) {
+  const themeDefaults = getDefaultThemeModes();
+  const source = settings || {};
+  const defaultThemeMode = ['light', 'dark'].includes(cleanString(source.defaultThemeMode).toLowerCase())
+    ? cleanString(source.defaultThemeMode).toLowerCase()
+    : 'light';
+  const lightTheme = normalizeThemePalette((source.themeModes && source.themeModes.light) || source.theme, themeDefaults.light);
+  const darkTheme = normalizeThemePalette(source.themeModes && source.themeModes.dark, themeDefaults.dark);
+
+  return {
+    ...source,
+    brand: {
+      name: 'Cliffs',
+      logoUrl: '',
+      faviconUrl: '',
+      tagline: 'Qarshidagi premium ta’lim markazi',
+      ...(source.brand || {})
+    },
+    theme: lightTheme,
+    themeModes: {
+      light: lightTheme,
+      dark: darkTheme
+    },
+    defaultThemeMode
+  };
 }
 
 function compactObject(object) {
@@ -963,6 +1030,32 @@ function writeJsonFile(filePath, value) {
 
 function sanitizeMongoUri(uri) {
   return cleanString(uri).replace(/\/\/([^:]+):([^@]+)@/, '//$1:***@');
+}
+
+function withTimeout(promise, timeoutMs, label) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      setTimeout(() => reject(new Error(`${label} timeout after ${timeoutMs}ms`)), timeoutMs);
+    })
+  ]);
+}
+
+function extractMongoSrvLookup(uri) {
+  const value = cleanString(uri);
+  if (!/^mongodb\+srv:\/\//i.test(value)) {
+    return '';
+  }
+  const host = value.replace(/^mongodb\+srv:\/\/(?:[^@]+@)?/i, '').split(/[/?]/)[0];
+  return host ? `_mongodb._tcp.${host}` : '';
+}
+
+async function verifyMongoUri(mongoUri) {
+  const lookupName = extractMongoSrvLookup(mongoUri);
+  if (!lookupName) {
+    return;
+  }
+  await withTimeout(dns.promises.resolveSrv(lookupName), MONGO_DNS_TIMEOUT_MS, lookupName);
 }
 
 function ensureArray(value) {
@@ -1010,30 +1103,23 @@ function buildSeedState() {
   const settings = {
     brand: {
       name: 'Cliffs',
-      tagline: 'Qarshidagi premium ta‘lim markazi'
+      logoUrl: '',
+      faviconUrl: '',
+      tagline: "Qarshidagi zamonaviy o'quv markazi"
     },
-    theme: {
-      primary: '#16c4b7',
-      secondary: '#07111f',
-      accent: '#ff8c42',
-      background: '#f6f8fb',
-      surface: '#ffffff',
-      navbar: '#06101d',
-      text: '#0f172a',
-      muted: '#64748b',
-      ring: '#38bdf8',
-      footer: '#020913'
-    },
+    theme: getDefaultThemeModes().light,
+    themeModes: getDefaultThemeModes(),
+    defaultThemeMode: 'light',
     hero: {
-      title: 'Cliffs bilan Qarshidan turib premium ta‘lim ekotizimiga kiring',
+      title: "Cliffs bilan Qarshida zamonaviy ta'lim muhitiga qo'shiling",
       subtitle:
-        'Ingliz tili, matematika, IT va koreys tili yo‘nalishlarida oflayn va onlayn darslar, guruh chatlari, ota-ona nazorati va video dars xonalari bitta platformada.',
+        "Ingliz tili, matematika va boshqa yo'nalishlarda oflayn hamda onlayn darslar, guruh yozishmalari, ota-ona kuzatuvi va videodarslar bir joyda.",
       primaryCta: 'Guruh tanlash',
-      secondaryCta: 'O‘qituvchilarni ko‘rish',
+      secondaryCta: "O'qituvchilarni ko'rish",
       videoUrl: defaultHeroVideo,
       posterUrl: defaultPoster,
       stats: [
-        { value: '4+', label: 'Asosiy yo‘nalish' },
+        { value: '4+', label: "Asosiy yo'nalish" },
         { value: '12+', label: 'Aktiv guruh' },
         { value: '95%', label: 'Davomat va nazorat' }
       ]
@@ -1042,12 +1128,13 @@ function buildSeedState() {
       phone: '+998 90 123 45 67',
       telegram: '@cliffs_qarshi',
       email: 'info@cliffs.uz',
-      address: 'Qarshi shahri, Nasaf ko‘chasi, 17-uy'
+      address: "Qarshi shahri, Nasaf ko'chasi, 17-uy"
     },
     about: {
       story:
-        'Cliffs o‘quv markazi zamonaviy pedagogika, kuchli mentorlik va real natijaga yo‘naltirilgan dasturlar orqali o‘quvchilar, ustozlar va ota-onalarni yagona platformada birlashtiradi.',
-      mission: 'Har bir guruhni o‘lchab boshqarish, har bir o‘quvchini kuzatish va har bir darsni premium tajribaga aylantirish.'
+        "Cliffs o'quv markazi zamonaviy pedagogika, kuchli mentorlik va real natijaga yo'naltirilgan dasturlar orqali o'quvchilar, ustozlar va ota-onalarni yagona platformada birlashtiradi.",
+      mission: "Har bir guruhni o'lchab boshqarish, har bir o'quvchini kuzatish va har bir darsni premium tajribaga aylantirish."
+
     },
     features: [
       'Guruhga mos chat va video-dars xonasi',
@@ -1475,20 +1562,32 @@ function createStore(initialState) {
       const mongoCandidates = [MONGODB_URI, MONGODB_DIRECT_URI].filter(Boolean);
       for (const mongoUri of mongoCandidates) {
         try {
-          client = new MongoClient(mongoUri, { serverSelectionTimeoutMS: 6000 });
+          await verifyMongoUri(mongoUri);
+          client = new MongoClient(mongoUri, {
+            serverSelectionTimeoutMS: MONGO_CONNECT_TIMEOUT_MS,
+            connectTimeoutMS: MONGO_CONNECT_TIMEOUT_MS,
+            socketTimeoutMS: MONGO_CONNECT_TIMEOUT_MS
+          });
           await client.connect();
-        collection = client.db(MONGODB_DB_NAME).collection('app_state');
-        const existing = await collection.findOne({ _id: 'main' });
-        if (existing) {
-          state = normalizeState({ ...existing });
-        } else {
-          state = normalizeState({ _id: 'main', ...structuredClone(initialState) });
-          await collection.replaceOne({ _id: 'main' }, state, { upsert: true });
-        }
+          collection = client.db(MONGODB_DB_NAME).collection('app_state');
+          const existing = await collection.findOne({ _id: 'main' });
+          if (existing) {
+            state = normalizeState({ ...existing });
+          } else {
+            state = normalizeState({ _id: 'main', ...structuredClone(initialState) });
+            await collection.replaceOne({ _id: 'main' }, state, { upsert: true });
+          }
           mode = 'mongo';
           return;
         } catch (error) {
           console.warn(`[cliffs] MongoDB ulanib bo‘lmadi (${sanitizeMongoUri(mongoUri)}): ${error.message}`);
+          if (client) {
+            try {
+              await client.close();
+            } catch (closeError) {
+              console.warn('[cliffs] Mongo client yopilmadi:', closeError.message);
+            }
+          }
           client = null;
           collection = null;
         }
@@ -1550,6 +1649,8 @@ function buildPublicSettings(settings) {
   return {
     brand: settings.brand,
     theme: settings.theme,
+    themeModes: settings.themeModes,
+    defaultThemeMode: settings.defaultThemeMode,
     hero: settings.hero,
     contact: settings.contact,
     about: settings.about,
@@ -1819,6 +1920,26 @@ function matchesSearch(query, values) {
 }
 
 function mergeSettings(current, patch) {
+  const themeDefaults = getDefaultThemeModes();
+  const mergedLightTheme = normalizeThemePalette(
+    {
+      ...((current.themeModes && current.themeModes.light) || current.theme || {}),
+      ...(patch.theme || {}),
+      ...((patch.themeModes && patch.themeModes.light) || {})
+    },
+    themeDefaults.light
+  );
+  const mergedDarkTheme = normalizeThemePalette(
+    {
+      ...((current.themeModes && current.themeModes.dark) || {}),
+      ...((patch.themeModes && patch.themeModes.dark) || {})
+    },
+    themeDefaults.dark
+  );
+  const nextThemeMode = ['light', 'dark'].includes(cleanString(patch.defaultThemeMode).toLowerCase())
+    ? cleanString(patch.defaultThemeMode).toLowerCase()
+    : current.defaultThemeMode || 'light';
+
   return {
     ...current,
     ...compactObject({
@@ -1831,10 +1952,12 @@ function mergeSettings(current, patch) {
       ...current.brand,
       ...(patch.brand || {})
     },
-    theme: {
-      ...current.theme,
-      ...(patch.theme || {})
+    theme: mergedLightTheme,
+    themeModes: {
+      light: mergedLightTheme,
+      dark: mergedDarkTheme
     },
+    defaultThemeMode: nextThemeMode,
     hero: {
       ...current.hero,
       ...(patch.hero || {})
