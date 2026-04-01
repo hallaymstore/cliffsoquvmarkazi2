@@ -1,0 +1,14 @@
+{
+  "name": "cliffs-learning-center",
+  "version": "1.0.0",
+  "description": "Cliffs o'quv markazi uchun premium, mobile responsive ta'lim platformasi demo-si",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongodb": "^6.16.0",
+    "socket.io": "^4.8.1"
+  }
+}
