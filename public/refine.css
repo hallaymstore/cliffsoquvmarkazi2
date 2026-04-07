@@ -418,27 +418,71 @@
 }
 
 .messenger-thread {
-  padding: 20px 22px;
+  padding: 18px 12px;
   display: grid;
   gap: 12px;
   align-content: start;
-  background:
-    linear-gradient(rgba(255,255,255,0.84), rgba(255,255,255,0.84)),
-    radial-gradient(circle at top left, rgba(22, 196, 183, 0.08), transparent 28%);
+  background: linear-gradient(rgba(255,255,255,0.92), rgba(255,255,255,0.92));
   min-height: 460px;
   max-height: 620px;
   overflow: auto;
 }
 
 .messenger-thread .message {
-  max-width: min(86%, 540px);
-  border-radius: 22px;
-  padding: 16px 18px;
+  max-width: min(78%, 620px);
+  justify-self: start;
+  display: grid;
+  gap: 8px;
+}
+
+.messenger-thread .message .message-inner {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.messenger-thread .message .msg-avatar img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.messenger-thread .message .msg-bubble {
+  background: #f3f4f6;
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 18px 18px 18px 6px;
+  box-shadow: 0 8px 20px rgba(2, 9, 19, 0.04);
+  word-break: break-word;
+}
+
+.messenger-thread .message .msg-bubble .msg-name {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.messenger-thread .message .msg-bubble .msg-time {
+  color: rgba(15, 23, 42, 0.5);
+  display: block;
+  margin-top: 6px;
+  text-align: right;
+  font-size: 0.78rem;
 }
 
 .messenger-thread .message.is-me {
-  margin-left: auto;
-  background: linear-gradient(135deg, rgba(22, 196, 183, 0.18), rgba(22, 196, 183, 0.1));
+  justify-self: end;
+}
+
+.messenger-thread .message.is-me .message-inner {
+  flex-direction: row-reverse;
+}
+
+.messenger-thread .message.is-me .msg-bubble {
+  background: linear-gradient(135deg, var(--primary), var(--primary-600));
+  color: white;
+  border-radius: 18px 18px 6px 18px;
+  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.12);
 }
 
 .messenger-compose {

@@ -41,6 +41,7 @@ function render() {
       ${renderFooter(settings)}
     </div>
     <div class="toast-host" id="toast-host"></div>
+    <button class="fab" data-action="new-chat" title="Yangi chat"><i class="ph ph-chat"></i></button>
   `;
 }
 
@@ -1025,6 +1026,14 @@ async function handleClick(event) {
     window.location.href = "/index.html";
     return;
   }
+  if (action === "new-chat") {
+    openComposeModal();
+    return;
+  }
+  if (action === "close-compose") {
+    closeComposeModal();
+    return;
+  }
   if (action === "join-call") {
     await joinCall();
     return;
@@ -1279,9 +1288,22 @@ function appendMessage(message) {
   const container = document.getElementById("messages");
   if (!container) return;
   const me = state.bootstrap.sessionUser;
+  const author = message.author || {};
+  const isMe = message.author && me && message.author.id === me.id;
   const item = document.createElement("div");
-  item.className = "message" + (message.author && me && message.author.id === me.id ? " is-me" : "");
-  item.innerHTML = `<strong>${escapeHtml(message.author ? message.author.fullName : "Unknown")}</strong><div>${escapeHtml(message.text)}</div><small>${formatDateTime(message.createdAt)}</small>`;
+  item.className = "message" + (isMe ? " is-me" : "");
+  item.innerHTML = `
+    <div class="message-inner">
+      ${!isMe ? `<div class="msg-avatar"><img src="${escapeHtml(author.avatarUrl || '/images/default-avatar.png')}" alt="${escapeHtml(
+        author.fullName || ''
+      )}" /></div>` : ''}
+      <div class="msg-bubble">
+        ${!isMe ? `<div class="msg-name">${escapeHtml(author.fullName || 'Unknown')}</div>` : ''}
+        <div class="msg-text">${escapeHtml(message.text)}</div>
+        <small class="msg-time">${formatDateTime(message.createdAt)}</small>
+      </div>
+    </div>
+  `;
   container.appendChild(item);
   container.scrollTop = container.scrollHeight;
 }
@@ -1489,6 +1511,64 @@ function bindUploadInputs() {
       }
     });
   });
+}
+
+function appendComposeModal() {
+  if (document.getElementById("compose-modal")) return;
+  const modal = document.createElement("div");
+  modal.id = "compose-modal";
+  modal.className = "modal-backdrop hidden";
+  modal.innerHTML = `
+    <div class="compose-modal">
+      <header class="compose-header">
+        <h3>Yangi chat</h3>
+        <button class="btn btn-soft" data-action="close-compose" aria-label="Yopish">✕</button>
+      </header>
+      <div class="compose-body">
+        <form data-form="compose" class="compose-form">
+          <input class="input" name="q" placeholder="Guruh yoki odam nomi..." autocomplete="off" />
+          <textarea class="textarea" name="message" placeholder="Xabar..." rows="4"></textarea>
+          <div class="toolbar" style="justify-content:flex-end">
+            <button class="btn btn-secondary" type="button" data-action="close-compose">Bekor</button>
+            <button class="btn btn-primary" type="submit">Yaratish</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+  const form = modal.querySelector('[data-form="compose"]');
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    await handleComposeSubmit(form);
+  });
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal && !modal.classList.contains("hidden")) closeComposeModal();
+  });
+}
+
+function openComposeModal() {
+  appendComposeModal();
+  const modal = document.getElementById("compose-modal");
+  modal.classList.remove("hidden");
+  const input = modal.querySelector('[name="q"]');
+  if (input) input.focus();
+}
+
+function closeComposeModal() {
+  const modal = document.getElementById("compose-modal");
+  if (!modal) return;
+  modal.classList.add("hidden");
+}
+
+async function handleComposeSubmit(form) {
+  const data = formToObject(form);
+  closeComposeModal();
+  if (data.q) {
+    window.location.href = `/chats.html?q=${encodeURIComponent(data.q)}`;
+    return;
+  }
+  showToast("Iltimos, guruh/foydalanuvchi nomini kiriting.");
 }
 
 async function uploadFile(file) {

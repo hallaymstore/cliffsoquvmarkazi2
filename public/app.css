@@ -1,17 +1,18 @@
 :root {
   color-scheme: light;
-  --primary: #16c4b7;
+  --primary: #25D366;
+  --primary-600: #1ba95a;
+  --accent: #0088cc;
   --secondary: #07111f;
-  --accent: #ff8c42;
-  --background: #f6f8fb;
+  --background: #f0f7f5;
   --surface: #ffffff;
-  --navbar: #06101d;
-  --text: #0f172a;
+  --navbar: #075e54;
+  --text: #0b2b2a;
   --muted: #64748b;
-  --ring: #38bdf8;
+  --ring: rgba(37, 211, 102, 0.18);
   --footer: #020913;
-  --shadow: 0 24px 80px rgba(6, 16, 29, 0.14);
-  --radius: 24px;
+  --shadow: 0 20px 60px rgba(6, 16, 29, 0.10);
+  --radius: 22px;
   --container: min(1180px, calc(100vw - 32px));
 }
 
@@ -551,21 +552,69 @@ button {
   display: grid;
   gap: 12px;
   align-content: start;
-  padding: 12px 0;
+  padding: 12px 8px;
   max-height: 460px;
   overflow: auto;
+  padding-inline: 8px;
 }
 
 .message {
+  justify-self: start;
   display: grid;
-  gap: 6px;
-  padding: 14px 16px;
-  border-radius: 18px;
-  background: rgba(15, 23, 42, 0.03);
+  gap: 8px;
+  max-width: 78%;
+}
+
+.message .message-inner {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.message .msg-avatar img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.message .msg-bubble {
+  background: #f3f4f6;
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 18px 18px 18px 6px;
+  box-shadow: 0 8px 20px rgba(2, 9, 19, 0.04);
+  word-break: break-word;
+}
+
+.message .msg-bubble .msg-name {
+  font-weight: 700;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.message .msg-bubble .msg-time {
+  color: rgba(15, 23, 42, 0.5);
+  display: block;
+  margin-top: 6px;
+  text-align: right;
+  font-size: 0.78rem;
 }
 
 .message.is-me {
-  background: rgba(22, 196, 183, 0.12);
+  justify-self: end;
+}
+
+.message.is-me .message-inner {
+  flex-direction: row-reverse;
+}
+
+.message.is-me .msg-bubble {
+  background: linear-gradient(135deg, var(--primary), var(--primary-600));
+  color: white;
+  border-radius: 18px 18px 6px 18px;
+  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.12);
 }
 
 .message small {
@@ -665,6 +714,59 @@ button {
   background: #06101d;
   color: white;
 }
+
+.fab {
+  position: fixed;
+  right: 20px;
+  bottom: 96px;
+  z-index: 70;
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-600));
+  color: white;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 32px rgba(22, 196, 183, 0.18);
+  border: 0;
+  cursor: pointer;
+}
+
+/* Compose modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(2,9,19,0.4);
+  z-index: 90;
+  padding: 18px;
+}
+
+.compose-modal {
+  width: min(720px, 100%);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 30px 80px rgba(2,9,19,0.18);
+}
+
+.compose-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(15,23,42,0.06);
+}
+
+.compose-body { padding: 16px 18px 22px; }
+
+.compose-form { display: grid; gap: 12px; }
+
+.compose-form .input, .compose-form .textarea { width: 100%; }
+
+.hidden { display: none !important; }
 
 .mobile-panel {
   display: none;
